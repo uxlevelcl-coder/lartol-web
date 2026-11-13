@@ -1,0 +1,48 @@
+---
+import { faq } from '../data/faq';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.pregunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.respuesta,
+    },
+  })),
+};
+---
+
+<section class="section bg-bone" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Lo que preguntan antes de <em>contratar</em>.</h2>
+      </div>
+      <p class="lead">
+        Ocho respuestas concretas sobre alcance, plazos, normas y forma de cotizar.
+        Sin letra chica y sin condicionar la respuesta a una reunión.
+      </p>
+    </div>
+
+    <div class="faq" data-reveal>
+      {faq.map((f, i) => (
+        <details class="faq__item" name="faq-lartol" open={i === 0}>
+          <summary class="faq__q">
+            <span class="faq__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="faq__t">{f.pregunta}</span>
+            <span class="faq__ico" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__a">
+            <p>{f.respuesta}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

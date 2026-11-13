@@ -1561,3 +1561,68 @@ html.modal-abierto, html.modal-abierto body { overflow: hidden; }
 
 section[id] { scroll-margin-top: 96px; }
 @media (max-width: 1079px) { section[id] { scroll-margin-top: 104px; } }
+
+/* ---------- Preguntas frecuentes (AEO / GEO) ---------- */
+/* Radios 0 y espaciado en múltiplos de 8, igual que el resto del sistema. */
+.faq {
+  border-top: 1px solid var(--line);
+}
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+.faq__q {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  align-items: start;
+  gap: 16px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+  min-height: 48px;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.faq__n {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+  padding-top: 4px;
+}
+.faq__t {
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.faq__ico {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+  justify-self: end;
+}
+.faq__ico::before,
+.faq__ico::after {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.faq__ico::before { top: 7px; left: 0; width: 16px; height: 2px; }
+.faq__ico::after { left: 7px; top: 0; width: 2px; height: 16px; }
+.faq__item[open] .faq__ico::after { transform: scaleY(0); opacity: 0; }
+.faq__a { padding: 0 0 24px 56px; }
+.faq__a p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--body);
+  max-width: 78ch;
+}
+@media (max-width: 600px) {
+  .faq__q { grid-template-columns: 32px minmax(0, 1fr) 24px; gap: 12px; padding: 16px 0; }
+  .faq__a { padding: 0 0 16px 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq__ico::before, .faq__ico::after { transition: none; }
+}

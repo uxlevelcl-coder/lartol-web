@@ -21,6 +21,11 @@ export const site = {
   ciudad: 'Santiago',
   region: 'Región Metropolitana',
   cobertura: 'Chile continental',
+  // Perfiles externos reales (LinkedIn, Instagram, Google Business, directorios).
+  // Se declaran en el schema como sameAs para que los motores de IA verifiquen
+  // que la entidad existe fuera del sitio. VACÍO hasta tener perfiles reales:
+  // no se inventan URLs, porque un sameAs falso resta confianza al schema.
+  perfiles: [] as string[],
   anio: 2026,
 };
 
@@ -46,5 +51,6 @@ export const navCompleto = [
   { href: '#estandares', label: 'Estándares' },
   { href: '#entrega', label: 'Entrega' },
   { href: '#sectores', label: 'Sectores' },
+  { href: '#preguntas', label: 'Preguntas' },
   { href: '#contacto', label: 'Contacto' },
 ];
