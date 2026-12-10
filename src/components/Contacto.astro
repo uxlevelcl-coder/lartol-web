@@ -236,7 +236,7 @@ import { site, waLink } from '../data/site';
       if (!validar(datos)) return;
       const cuerpo = encodeURIComponent(resumen(datos));
       const asunto = encodeURIComponent(`Requerimiento · ${datos.empresa} · ${datos.disciplina}`);
-      window.location.href = `mailto:contacto@lartol.cl?subject=${asunto}&body=${cuerpo}`;
+      window.location.href = `mailto:${site.email}?subject=${asunto}&body=${cuerpo}`;
       status.textContent = datos.archivo
         ? 'Se abrió tu correo con el requerimiento. Adjunta el archivo antes de enviar.'
         : 'Se abrió tu correo con el requerimiento listo para enviar.';
@@ -246,7 +246,7 @@ import { site, waLink } from '../data/site';
       const datos = leer();
       if (!validar(datos)) return;
       const texto = encodeURIComponent(`Hola LARTOL, quiero cotizar.\n\n${resumen(datos)}`);
-      window.open(`https://wa.me/56900000000?text=${texto}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${site.whatsapp}?text=${texto}`, '_blank', 'noopener');
       status.textContent = 'Se abrió WhatsApp con el requerimiento redactado.';
     });
   }

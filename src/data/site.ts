@@ -14,10 +14,13 @@ export const site = {
   razonSocial: 'LARTOL Ingeniería, Montaje y Diseño SpA',
   rut: 'PENDIENTE',                       // ej. 78.123.456-7
   dominio: 'https://uxlevelcl-coder.github.io/lartol-web',  // cambiar a https://lartol.cl al registrar el dominio
-  email: 'contacto@lartol.cl',            // PENDIENTE: confirmar buzón real
-  telefono: '+56 9 0000 0000',            // PENDIENTE
-  telefonoLink: '+56900000000',           // PENDIENTE
-  whatsapp: '56900000000',                // PENDIENTE: solo dígitos
+  // Sitio temporal: el buzón y el WhatsApp son los de la agencia (UXLEVEL), que
+  // existen y operan. Sin dominio registrado, contacto@lartol.cl rebotaba en
+  // silencio y el número publicado era de relleno.
+  email: 'hola@uxlevel.cl',
+  telefono: '+56 9 5004 0802',
+  telefonoLink: '+56950040802',
+  whatsapp: '56950040802',                // solo dígitos
   ciudad: 'Santiago',
   region: 'Región Metropolitana',
   cobertura: 'Chile continental',
