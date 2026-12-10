@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
+// Sin @astrojs/sitemap a propósito: el sitio vive en el subdirectorio de GitHub
+// Pages y se indexa recién cuando tenga dominio propio (ver brief, punto 2).
 export default defineConfig({
   site: 'https://uxlevelcl-coder.github.io',
   base: '/lartol-web',
-  integrations: [sitemap()],
   build: { inlineStylesheets: 'auto' },
   compressHTML: true,
 });

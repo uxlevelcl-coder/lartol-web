@@ -1,4 +1,4 @@
+# Sitio temporal en el subdirectorio de GitHub Pages: no se indexa.
+# El dominio propio está en camino y dos versiones del mismo negocio competirían.
 User-agent: *
-Allow: /
-
-Sitemap: https://uxlevelcl-coder.github.io/lartol-web/sitemap-index.xml
+Disallow: /
